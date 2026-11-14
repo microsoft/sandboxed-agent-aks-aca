@@ -1,0 +1,29 @@
+# Non-secret placeholders only; replace with existing tenant/account values.
+subscription_id        = ""
+prefix                 = ""
+location               = "eastus2"
+sandbox_region         = "eastus2"
+admin_group_object_ids = [""]
+
+# Lab: allow AKS API connections from any public IP (useful when your IP changes).
+# Entra authentication/RBAC remain required. For tighter access, list trusted IPv4 CIDRs.
+authorized_ip_ranges = []
+
+# Microsoft Foundry: Terraform creates the account and the model deployment, and grants
+# the brain's identity "Cognitive Services OpenAI User" on it.
+create_foundry          = true
+foundry_location        = "eastus2"
+foundry_deployment_name = "gpt-5.4"
+foundry_model_name      = "gpt-5.4"
+foundry_model_version   = "2026-03-05"
+foundry_capacity        = 100 # thousands of tokens per minute; must fit your quota
+
+# To use an existing account instead, set create_foundry = false and fill in:
+# openai_resource_id = "/subscriptions/<id>/resourceGroups/<rg>/providers/Microsoft.CognitiveServices/accounts/<name>"
+# openai_endpoint    = "https://<name>.services.ai.azure.com/openai/"
+# openai_deployment  = "<deployment name>"
+node_count         = 2
+node_vm_size       = "Standard_D4ds_v5"
+tags = {
+  owner = "replace-with-team"
+}

@@ -1,0 +1,97 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="arch" name="Brains and hands">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Brains and hands: Copilot brain on AKS, hands in ACA sandboxes, models on Foundry" style="text;html=1;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="800" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Top: external services -->
+        <mxCell id="foundry" value="Microsoft Foundry&#xa;gpt-5.4" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/ai_machine_learning/Azure_OpenAI.svg;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="195" y="60" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="github" value="GitHub&#xa;teams-app repo" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/mscae/Github.svg;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="355" y="60" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Operator -->
+        <mxCell id="operator" value="Operator&#xa;npm run lab" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="310" width="40" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- AKS -->
+        <mxCell id="aks" value="AKS cluster (Cilium, workload identity)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=60;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="140" y="220" width="300" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="aksicon" value="" style="shape=image;aspect=fixed;imageAspect=0;image=img/lib/azure2/containers/Kubernetes_Services.svg;" vertex="1" parent="1">
+          <mxGeometry x="150" y="228" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="brain" value="Brain (Job)&#xa;GitHub Copilot SDK agent loop" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="170" y="290" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="controller" value="Controller&#xa;warm pool + session registry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="170" y="430" width="240" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Sandbox group -->
+        <mxCell id="sg" value="Azure Container Apps sandbox group" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=60;fontStyle=1;fillColor=#d5e8d4;strokeColor=#82b366;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="620" y="220" width="300" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="sgicon" value="" style="shape=image;aspect=fixed;imageAspect=0;image=img/lib/azure2/containers/Container_Instances.svg;" vertex="1" parent="1">
+          <mxGeometry x="630" y="228" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="spare" value="Warm spares (pre-booted)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="290" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sessa" value="Session A sandbox" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="650" y="380" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sessb" value="Session B sandbox" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="650" y="460" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Bottom: supporting services -->
+        <mxCell id="acr" value="Container Registry" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/containers/Container_Registries.svg;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="175" y="610" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="identity" value="Managed identity&#xa;(workload identity)" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/identity/Managed_Identities.svg;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="345" y="610" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" value="kubectl, logs" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="operator" target="aks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="model calls (Entra token)" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.25;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="brain" target="foundry">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="git clone" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.75;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="brain" target="github">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="claim / detach / destroy&#xa;(X-Session-Id)" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="brain" target="controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="create, bind session,&#xa;deny-all egress, delete" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="controller" target="sg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="exec in the session's sandbox&#xa;(session id travels with the command)" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#b85450;fontColor=#b85450;" edge="1" parent="1" source="brain" target="sessa">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="530" y="330" />
+              <mxPoint x="530" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="image pull" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0.2;entryY=1;" edge="1" parent="1" source="acr" target="aks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="federated to Brain + Controller&#xa;(OpenAI User, Sandbox Data Owner)" style="endArrow=classic;html=1;rounded=0;dashed=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0.8;entryY=1;" edge="1" parent="1" source="identity" target="aks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

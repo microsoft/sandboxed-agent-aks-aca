@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Session gate for the "hands". The controller binds a claimed sandbox to one session id by writing
+# /var/lib/session/session-id. Every command the brain sends is wrapped by this script, which:
+#   1. refuses to run if the caller's session id differs from the bound one (exit 77),
+#   2. appends a session-stamped audit record,
+#   3. runs the command (base64-decoded, so no quoting issues) as the unprivileged sandbox user.
+# usage: hands-exec SESSION_ID BASE64_COMMAND [TIMEOUT_SECONDS]
+set -uo pipefail
+dir=/var/lib/session
+session=${1:-}
+encoded=${2:-}
+seconds=${3:-120}
+
+expected=$(cat "$dir/session-id" 2>/dev/null || true)
+if [[ -z "$expected" || "$session" != "$expected" ]]; then
+	echo "hands-exec: session mismatch, refusing to run (presented '${session:0:36}')" >&2
+	printf '{"ts":"%s","event":"denied","presented":"%s"}\n' "$(date -u +%FT%TZ)" "${session:0:36}" >>"$dir/audit.log" 2>/dev/null || true
+	exit 77
+fi
+
+command=$(printf '%s' "$encoded" | base64 -d)
+printf '{"ts":"%s","event":"exec","session":"%s","cmd_b64":"%s"}\n' "$(date -u +%FT%TZ)" "$session" "$encoded" >>"$dir/audit.log"
+export SESSION_ID=$session
+exec timeout -k 5s "${seconds}s" bash -c "$command"

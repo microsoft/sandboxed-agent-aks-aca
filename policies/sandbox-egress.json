@@ -1,0 +1,6 @@
+{
+  "defaultAction": "Deny",
+  "hostRules": [],
+  "rules": [],
+  "trafficInspection": "Full"
+}
