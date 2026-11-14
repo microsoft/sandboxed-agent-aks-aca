@@ -13,5 +13,4 @@ local-reports/
 *.pem
 *.key
 .DS_Store
-images/
 architecture.drawio
