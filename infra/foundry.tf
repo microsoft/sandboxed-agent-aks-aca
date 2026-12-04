@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 # Microsoft Foundry account and model deployment for the brain.
 # Set create_foundry = false to use an existing account via openai_resource_id,
 # openai_endpoint and openai_deployment instead.

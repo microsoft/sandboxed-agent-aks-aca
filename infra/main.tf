@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 locals {
   # Deterministic global ACR suffix without an extra random provider.
   name_suffix = substr(sha256("${var.subscription_id}/${var.prefix}"), 0, 10)

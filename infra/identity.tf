@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 resource "azurerm_user_assigned_identity" "brain" {
   name                = "id-${var.prefix}-brain"
   location            = var.location

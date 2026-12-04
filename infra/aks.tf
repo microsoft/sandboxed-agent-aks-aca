@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 resource "azurerm_kubernetes_cluster" "brain" {
   name                              = "aks-${var.prefix}-brain"
   location                          = var.location

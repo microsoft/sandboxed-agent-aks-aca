@@ -1,4 +1,7 @@
-﻿import { timingSafeEqual } from "node:crypto";
+﻿// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
+import { timingSafeEqual } from "node:crypto";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { isSessionId } from "../common/config.js";
 import { emit } from "../common/log.js";

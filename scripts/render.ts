@@ -1,4 +1,7 @@
-﻿import { stringify } from "yaml";
+﻿// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
+import { stringify } from "yaml";
 import { type Config } from "../src/common/config.js";
 
 export const NAMESPACE = "brains-hands";

@@ -1,4 +1,7 @@
-﻿import assert from "node:assert/strict";
+﻿// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
+import assert from "node:assert/strict";
 import { test } from "node:test";
 import { WarmPool } from "../src/controller/pool.js";
 import type { SandboxOps, SessionBinding } from "../src/common/sandbox.js";

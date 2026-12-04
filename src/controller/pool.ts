@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
 import { emit } from "../common/log.js";
 import type { SandboxOps } from "../common/sandbox.js";
 

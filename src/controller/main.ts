@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
 import { readFileSync } from "node:fs";
 import { loadConfig } from "../common/config.js";
 import { emit } from "../common/log.js";

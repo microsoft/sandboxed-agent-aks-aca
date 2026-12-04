@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 resource "azapi_resource" "hands" {
   type      = "Microsoft.App/sandboxGroups@2026-07-01"
   name      = "sg-${var.prefix}-hands"

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 variable "subscription_id" {
   type        = string
   description = "Subscription in which the scaffold resources would be created."

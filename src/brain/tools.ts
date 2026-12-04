@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
 import { posix } from "node:path";
 import { randomUUID } from "node:crypto";
 import { defineTool, type Tool } from "@github/copilot-sdk";
